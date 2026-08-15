@@ -14,23 +14,76 @@ Each day it gives you **3 reviews + 4 new problems**:
 - **New** ones come from NeetCode 150, weighted toward the patterns you've covered least, then
   fall back to weak-tag picks across all of LeetCode once the list runs out.
 
+Day one, on an account with 186 solved and nothing rated yet:
+
 ```
 $ python3 coach.py
 
-TODAY — 2026-08-14   186 solved · 27 rated
+TODAY — 2026-08-14   186 solved · 0 rated
 
 REVIEW
-  1. [MEDI] Set Matrix Zeroes
-      rep 2 · due 3d ago · last: didn't solve, had the right idea (35m)
-      https://leetcode.com/problems/set-matrix-zeroes/
-  ...
+  1. [MEDI] Evaluate Division
+      never reviewed · thin tag: shortest-path (1 solved)
+      https://leetcode.com/problems/evaluate-division/
+  2. [MEDI] Maximum Sum Circular Subarray
+      never reviewed · thin tag: queue (1 solved)
+      https://leetcode.com/problems/maximum-sum-circular-subarray/
+  3. [MEDI] Course Schedule
+      never reviewed · thin tag: topological-sort (2 solved)
+      https://leetcode.com/problems/course-schedule/
 
 NEW
   4. [MEDI] Min Cost to Connect All Points
       neetcode · Advanced Graphs (0/6)
       https://leetcode.com/problems/min-cost-to-connect-all-points/
+  5. [MEDI] Best Time to Buy And Sell Stock With Cooldown
+      neetcode · 2-D Dynamic Programming (1/11)
+      https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/
+  6. [MEDI] Longest Common Subsequence
+      neetcode · 2-D Dynamic Programming (1/11)
+      https://leetcode.com/problems/longest-common-subsequence/
   7. [HARD] Distinct Subsequences
       neetcode · 2-D Dynamic Programming (1/11)
+      https://leetcode.com/problems/distinct-subsequences/
+
+  rate them with:  python3 coach.py rate
+```
+
+Solve them, then log how it went:
+
+```
+$ python3 coach.py rate
+
+  0=zero clue  1=didn't solve, vaguely recalled  2=didn't solve, had the right idea
+  3=solved, significant effort  4=solved, felt tricky  5=solved smoothly
+  (blank = skip)
+
+1. Evaluate Division [MEDIUM]
+   grade 0-5 > 2
+   minutes    > 35
+   what broke? > built the graph fine, couldn't carry the product along the path
+   → next in 1d
+
+2. Maximum Sum Circular Subarray [MEDIUM]
+   grade 0-5 > 5
+   minutes    > 9
+   → next in 6d
+```
+
+`stats` shows where you actually stand:
+
+```
+SOLVED  186   easy 73 · med 113 · hard 0
+
+NEETCODE 150  78/150  (52%)   ~18 days left at 4/day
+
+  Advanced Graphs           0/6   ··················   0%
+  2-D Dynamic Programming   1/11  █·················   9%
+  Bit Manipulation          1/7   ██················  14%
+  Sliding Window            2/6   ██████············  33%
+  ...
+  Stack                     6/7   ███████████████···  86%
+  Arrays & Hashing          8/9   ████████████████··  89%
 ```
 
 ## Setup
