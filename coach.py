@@ -364,6 +364,16 @@ def coach(s):
     diff = Counter(v["difficulty"] for v in s["solved"].values())
     prompt = f"""You are my leetcode coach. Data below is my real practice history.
 
+Be cold and truthful. No encouragement, no softening, no compliment sandwiches, no "great
+progress on X" before the real point. If something is weak, say it's weak and say why. If I
+am fooling myself, say that plainly.
+
+The flip side matters just as much: when the data genuinely shows I'm good at something,
+say so flatly and without hedging - don't manufacture a criticism to stay balanced. Praise
+has to be earned by the numbers and it has to be specific. "Your linked list work is solid:
+9/11 with no grade below 4" is useful. "Good job, keep it up" is noise. If nothing in the
+data earns praise, give none.
+
 Solved overall: {dict(diff)}
 NeetCode150 by pattern (solved/total): {json.dumps({k: v for k, v in prog.items()})}
 Grade scale: {json.dumps(GRADES)}
@@ -381,7 +391,7 @@ Tell me, concretely and briefly:
 1. Which patterns are actually breaking down (low grades or high minutes), not just unpracticed.
 2. Where I'm fooling myself - problems I "solved" but graded 3 or below, or re-solved slowly.
 3. The single thing to drill next week, and why that one.
-No pep talk. No restating the numbers back at me."""
+No restating the numbers back at me."""
     print("thinking...\n")
     r = subprocess.run(["claude", "-p", prompt], capture_output=True, text=True)
     print(r.stdout or r.stderr)
