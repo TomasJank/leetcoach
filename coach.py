@@ -12,7 +12,7 @@ DAY = 86400
 SYNC_TTL = 6 * 3600
 N_REVIEW, N_NEW = 3, 4
 NEW_MIX = ["MEDIUM", "MEDIUM", "MEDIUM", "HARD"]
-NOTE_BELOW = 3  # ask "what broke?" at this grade or lower
+NOTE_BELOW = 4  # ask "what broke?" at this grade or lower; 5s are clean by definition
 
 GRADES = {
     0: "zero clue",
